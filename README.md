@@ -1,4 +1,4 @@
-# AINU X Agent
+# AINU X
 
 This repository demonstrates how to build an AI-powered agent that operates the official X (Twitter) account for AINU Labs, sharing updates, engaging with the community, and providing accurate information about AINU Labs and its ecosystem.
 
@@ -11,8 +11,8 @@ The agent is built using [`@ainulabs/ainu`](https://github.com/AINU-Labs/ainu)
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/AINU-Labs/ainu-x-agent.git
-   cd ainu-x-agent
+   git clone https://github.com/AINU-Labs/ainu-x.git
+   cd ainu-x
    ```
 
 2. **Install dependencies:**

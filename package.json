@@ -1,14 +1,14 @@
 {
-  "name": "ainu-x-agent",
+  "name": "ainu-x",
   "version": "1.0.0",
   "description": "",
-  "homepage": "https://github.com/AINU-Labs/ainu-x-agent#readme",
+  "homepage": "https://github.com/AINU-Labs/ainu-x#readme",
   "bugs": {
-    "url": "https://github.com/AINU-Labs/ainu-x-agent/issues"
+    "url": "https://github.com/AINU-Labs/ainu-x/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AINU-Labs/ainu-x-agent.git"
+    "url": "git+https://github.com/AINU-Labs/ainu-x.git"
   },
   "license": "ISC",
   "author": "",
