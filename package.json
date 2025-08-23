@@ -1,14 +1,14 @@
 {
-  "name": "simple-ainu-agent",
+  "name": "ainu-x-agent",
   "version": "1.0.0",
   "description": "",
-  "homepage": "https://github.com/AINU-Labs/simple-ainu-agent#readme",
+  "homepage": "https://github.com/AINU-Labs/ainu-x-agent#readme",
   "bugs": {
-    "url": "https://github.com/AINU-Labs/simple-ainu-agent/issues"
+    "url": "https://github.com/AINU-Labs/ainu-x-agent/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AINU-Labs/simple-ainu-agent.git"
+    "url": "git+https://github.com/AINU-Labs/ainu-x-agent.git"
   },
   "license": "ISC",
   "author": "",
@@ -34,7 +34,9 @@
   },
   "dependencies": {
     "@ainulabs/ainu": "^0.0.5",
+    "@inquirer/prompts": "^7.8.3",
     "dotenv": "^17.2.1",
+    "twitter-api-v2": "^1.25.0",
     "zod": "^3.25.49"
   }
 }

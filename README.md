@@ -1,67 +1,63 @@
-# AINU Starter Template
+# AINU X Agent
 
-This repository provides a minimal setup for building AI agents using the [`@ainulabs/ainu`](https://www.npmjs.com/package/@ainulabs/ainu) framework.
+This repository demonstrates how to build an AI-powered agent that operates the official X (Twitter) account for AINU Labs, sharing updates, engaging with the community, and providing accurate information about AINU Labs and its ecosystem.
 
 ![AINU Banner](/public/ainubanner.png)
 
-## Table of Contents
+The agent is built using [`@ainulabs/ainu`](https://github.com/AINU-Labs/ainu)
 
-- [Features](#features)
-- [Usage](#usage)
-- [Overview](#overview)
-- [NPM Scripts](#scripts)
+## Getting Started
 
-## Features
+1. **Clone the repository:**
 
-- TypeScript support
-- Jest for testing
-- Example agent implementation
+   ```bash
+   git clone https://github.com/AINU-Labs/ainu-x-agent.git
+   cd ainu-x-agent
+   ```
 
-## Usage
-
-1. Install dependencies:
+2. **Install dependencies:**
 
    ```bash
    npm install
    ```
 
-2. Start developing:
+3. **Configure environment variables:**
 
-   ```bash
-   npm run dev
-   ```
+   - Copy `.env.example` to `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   - Fill in your API keys in `.env`:
+     - `ANTHROPIC_API_KEY`: Your Anthropic API key for the AI agent.
+     - `X_API_KEY`: Your X (Twitter) API key for posting and reading messages.
 
-3. Running the code:
+4. **Run the agent:**
    ```bash
    npm start
    ```
 
+## X App Configuration
+
+- You **MUST** enable "User authentication settings" in your X App for the post method to work.
+
 ## Overview
 
-The agent workflow consists of several key steps:
+This project is organized as follows:
 
-1.  **Provider Setup**: Configure a provider to handle communication with the underlying AI model.
-2.  **Tool Definition**: Create tools (such as a weather tool) that define specific tasks the agent can perform, including input validation and custom logic.
-3.  **Agent Creation**: Instantiate the agent, supplying the provider, tools, and settings to control its behavior and capabilities.
-4.  **Prompt Handling**: Send a prompt to the agent and receive a structured result, which may include multiple steps if the agent chains tool calls or reasoning steps.
-5.  **Result Processing**: Inspect the output, including any intermediate steps, to understand how the agent arrived at its final answer.
+- **src/agent/agent.ts**: Sets up the X agent, including its system prompt, brand voice, and response formatting.
+- **src/agent/prompts.ts**: Contains the system prompt template and guidelines for the agent's behavior on X.
+- **src/agent/events.ts**: Handles X events such as mentions, replies, and direct messages.
+- **src/services/x.ts**: Provides functions for interacting with the X (Twitter) API, including posting and reading tweets.
+- **src/util/constants.ts**: Stores shared constants used throughout the project.
+- **src/util/system.ts**: Utility functions for agent system operations.
+- **src/index.ts**: Initializes the X agent, mounts event handlers, and connects the agent logic to X API functions.
 
-This structure allows for flexible, modular agent design and clear separation of responsibilities.
+## Demos
 
-### Sample Output
+### Agent's Brand Voice / Traits
 
-```
-User: What is the weather in london?
-Starting to fetch weather for london...
-Fetch duration: 1002ms
-AI: The weather in london is Sunny, 25°C.
-```
+![Agent Personality Demo](/public/ainubanner.png)
 
-## Scripts
+### Agent Tool Use
 
-| Command         | Description                             |
-| --------------- | --------------------------------------- |
-| `npm run build` | Compile TypeScript to `dist/`           |
-| `npm start`     | Build and run the agent from `dist/`    |
-| `npm run dev`   | Run in watch mode for rapid development |
-| `npm test`      | Run tests with Jest                     |
+_Demo screenshots coming soon_
