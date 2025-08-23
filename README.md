@@ -28,8 +28,11 @@ The agent is built using [`@ainulabs/ainu`](https://github.com/AINU-Labs/ainu)
      cp .env.example .env
      ```
    - Fill in your API keys in `.env`:
-     - `ANTHROPIC_API_KEY`: Your Anthropic API key for the AI agent.
-     - `X_API_KEY`: Your X (Twitter) API key for posting and reading messages.
+   - `ANTHROPIC_API_KEY`: Your Anthropic API key for the AI agent.
+   - `X_CONSUMER_KEY`: Your X (Twitter) consumer key.
+   - `X_CONSUMER_SECRET`: Your X (Twitter) consumer secret.
+   - `TWEET_INTERVAL_MAX`: Maximum time delay between tweets.
+   - `TWEET_INTERVAL_MIN`: Minimum time delay between tweets.
 
 4. **Run the agent:**
    ```bash
