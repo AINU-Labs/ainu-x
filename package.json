@@ -20,7 +20,7 @@
     "start": "node dist/index.js",
     "dev": "node --import tsx --watch -r ts-node/register src/index.ts",
     "prepublishOnly": "npm run build && npm run docs",
-    "tests": "jest"
+    "tests": "jest --setupFiles dotenv/config"
   },
   "devDependencies": {
     "@tsconfig/node22": "^22.0.2",
@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@ainulabs/ainu": "^0.0.5",
+    "@duneanalytics/client-sdk": "^0.2.5",
     "@inquirer/prompts": "^7.8.3",
     "dotenv": "^17.2.1",
     "twitter-api-v2": "^1.25.0",
