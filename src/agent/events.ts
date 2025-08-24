@@ -1,6 +1,7 @@
 import { Agent } from "@ainulabs/ainu";
 import { EventEmitter } from "node:stream";
 import { TWEET_INTERVAL_MAX, TWEET_INTERVAL_MIN } from "../util/constants";
+import { scheduler } from "../util/system";
 import { POST_TWEET } from "./prompts";
 
 const eventEmitter = new EventEmitter();
@@ -13,7 +14,7 @@ export async function postTweetEvent(agent: Agent) {
 
   const { data, error } = await agent.generateText({
     prompt: POST_TWEET,
-    maxSteps: 2,
+    maxSteps: 6,
   });
 
   if (error || !data) {
@@ -21,15 +22,35 @@ export async function postTweetEvent(agent: Agent) {
     return;
   }
 
-  scheduleXPost(agent);
+  postTweetScheduler(agent);
 }
 
-export function scheduleXPost(agent: Agent) {
-  const tweetInterval =
-    Math.floor(Math.random() * (TWEET_INTERVAL_MAX - TWEET_INTERVAL_MIN + 1)) +
-    TWEET_INTERVAL_MIN;
+export async function checkMentions(agent: Agent) {
+  const { data, error } = await agent.generateText({
+    prompt: POST_TWEET,
+    maxSteps: 5, // increase the steps as it needs to think -> load market data -> load mentions -> write tweet
+  });
 
-  setTimeout(() => {
-    eventEmitter.emit("postTweet", agent);
-  }, tweetInterval);
+  if (error || !data) {
+    console.error("Failed to generate tweet:", error);
+    return;
+  }
+
+  checkMentionsScheduler(agent);
+}
+
+export function checkMentionsScheduler(agent: Agent) {
+  scheduler(
+    () => eventEmitter.emit("checkMentions", agent),
+    TWEET_INTERVAL_MAX,
+    TWEET_INTERVAL_MIN
+  );
+}
+
+export function postTweetScheduler(agent: Agent) {
+  scheduler(
+    () => eventEmitter.emit("postTweet", agent),
+    TWEET_INTERVAL_MAX,
+    TWEET_INTERVAL_MIN
+  );
 }

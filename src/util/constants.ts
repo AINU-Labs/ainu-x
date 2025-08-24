@@ -1,13 +1,18 @@
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || "";
-const X_CONSUMER_KEY = process.env.X_CONSUMER_KEY || "";
-const X_CONSUMER_SECRET = process.env.X_CONSUMER_SECRET || "";
+
+const DUNE_API_KEY = process.env.DUNE_API_KEY || "";
+
 const TWEET_INTERVAL_MAX = Number(process.env.TWEET_INTERVAL_MAX || 60000);
 const TWEET_INTERVAL_MIN = Number(
   process.env.TWEET_INTERVAL_MIN || TWEET_INTERVAL_MAX
 );
 
+const X_CONSUMER_KEY = process.env.X_CONSUMER_KEY || "";
+const X_CONSUMER_SECRET = process.env.X_CONSUMER_SECRET || "";
+
 export {
   ANTHROPIC_API_KEY,
+  DUNE_API_KEY,
   TWEET_INTERVAL_MAX,
   TWEET_INTERVAL_MIN,
   X_CONSUMER_KEY,

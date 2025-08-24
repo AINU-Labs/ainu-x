@@ -35,16 +35,60 @@ export async function authenticateWithPin() {
   return user;
 }
 
-export function sendTweetHandler(client: TwitterApi) {
-  return async ({ tweet }: { tweet: string }) => {
-    try {
-      console.log("Sending tweet:", tweet);
+export async function sendTweetHandler({
+  client,
+  tweet,
+}: {
+  client: TwitterApi;
+  tweet: string;
+}) {
+  try {
+    console.log("Sending tweet:", tweet);
 
-      const response = await client.v2.tweet(tweet);
+    const response = await client.v2.tweet(tweet);
 
-      console.dir(response, { depth: null });
-    } catch (error) {
-      console.error("Failed to send tweet:", error);
+    console.dir(response, { depth: null });
+  } catch (error) {
+    console.error("Failed to send tweet:", error);
+  }
+}
+
+export async function loadMentionsHandler(client: TwitterApi) {
+  try {
+    console.log("Loading users mentions");
+    const user = await client.currentUser();
+
+    const mentions = await client.v2.userMentionTimeline(`${user.id}`, {
+      expansions: ["author_id"],
+    });
+
+    if (mentions.errors) {
+      throw new Error(`Failed to load mentions: ${mentions.errors}`);
     }
-  };
+
+    console.dir(mentions.tweets[0], { depth: null });
+    return mentions.tweets;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Returns a list of the agents most recent tweets
+export async function loadRecentTweets(client: TwitterApi) {
+  try {
+    console.log("Loading users recent tweets.");
+    const user = await client.currentUser();
+
+    const tweets = await client.v2.userTimeline(`${user.id}`);
+
+    if (tweets.errors) {
+      throw new Error(`Failed to load recent tweets: ${tweets.errors}`);
+    }
+
+    console.dir(tweets.tweets[0], { depth: null });
+
+    return tweets.tweets.map((t) => t.text);
+  } catch (error) {
+    console.error(error);
+  }
 }
